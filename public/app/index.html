@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App - Estoque</title>
+<link rel="stylesheet" href="/app/style.css"></head><body>
+  <div class="top-credit">Desenvolvido por Henrique Ferreira</div>
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">E</div><div class="title">ESTOQUE</div></div>
+    <nav class="menu">
+      <button id="tabEstoque" class="menu-btn active">📦 Estoque</button>
+      <button id="tabRetirada" class="menu-btn">⬇️ Retirada</button>
+      <button id="tabDashboard" class="menu-btn">📊 Dashboard</button>
+      <button id="tabUsers" class="menu-btn">👥 Usuários</button>
+    </nav>
+    <div class="sidebar-footer" id="sidebarFooter">Empresa XYZ</div>
+  </aside>
+  <header class="topbar"><div class="top-left">Gerenciamento de Estoque</div><div class="top-right" id="userInfo">— <button id="btnLogout" class="small">Sair</button></div></header>
+  <main class="main">
+    <section id="estoqueSection" class="card">
+      <h2>Gerenciar Estoque</h2>
+      <form id="form" class="form-grid">
+        <div class="field"><label>Item</label><input id="item" /></div>
+        <div class="field"><label>Quantidade</label><input id="quantidade" type="number" min="1" /></div>
+        <div class="field"><label>Prateleira</label><input id="prateleira" /></div>
+        <div class="actions"><button id="btnSalvar" class="btn primary" type="button">✔ Salvar</button><button id="btnSalvarManter" class="btn outline" type="button">✔ Salvar manter</button><button id="btnLimpar" class="btn ghost" type="button">⟳ Limpar</button></div>
+      </form>
+      <div class="search-wrap"><input id="filtro" placeholder="Pesquisar..."></div>
+      <div class="table-wrap"><table><thead><tr><th>Item</th><th>Quantidade</th><th>Prateleira</th><th>Ações</th></tr></thead><tbody id="tabela"></tbody></table></div>
+    </section>
+
+    <section id="retiradaSection" class="card hidden">
+      <h2>Registrar Retirada</h2>
+      <div class="table-wrap"><table><thead><tr><th>Item</th><th>Disponível</th><th>Prateleira</th><th>Retirar</th><th>Ações</th></tr></thead><tbody id="tabelaRetirada"></tbody></table></div>
+    </section>
+
+    <section id="dashboardSection" class="card hidden"><h2>Dashboard</h2><div class="chart-box"><canvas id="pizzaChart"></canvas></div></section>
+
+    <section id="usersSection" class="card hidden"><h2>Gerenciar Usuários</h2><div class="user-form"><input id="uNome" placeholder="Nome"/><input id="uEmail" placeholder="Email"/><input id="uSenha" placeholder="Senha" type="password"/><select id="uRole"><option value="user">Usuário</option><option value="admin">Admin</option></select><button id="btnCreateUser" class="btn outline">Criar usuário</button></div><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Email</th><th>Role</th><th>Ações</th></tr></thead><tbody id="usersTable"></tbody></table></div></section>
+  </main>
+  <script src="/app/script.js"></script></body></html>

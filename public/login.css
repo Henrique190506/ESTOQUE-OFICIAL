@@ -1,0 +1,15 @@
+:root{--green:#0f7a4a;--bg:#0e1112;--card:#0f1720}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#062e1a,#083e2a);height:100vh;color:#fff;display:flex;flex-direction:column;align-items:center}
+.top-credit{width:100%;text-align:center;padding:10px 0;background:rgba(255,255,255,0.04);font-weight:700;color:#e6fff1}
+.login-center{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;width:100%}
+.login-card{background:rgba(255,255,255,0.06);backdrop-filter:blur(6px);padding:28px;border-radius:12px;min-width:320px;max-width:420px;box-shadow:0 8px 30px rgba(0,0,0,0.5)}
+.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.logo{width:56px;height:56px;border-radius:10px;background:#fff;color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--green);font-size:22px}
+h1{font-size:20px;margin:0;color:#e6fff1}
+.subtitle{color:rgba(230,255,241,0.8);margin-bottom:12px}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);margin:8px 0;background:transparent;color:#fff}
+.btn{width:100%;padding:12px;border-radius:8px;border:none;background:var(--green);color:#fff;font-weight:700;margin-top:8px;cursor:pointer}
+.btn:hover{filter:brightness(.95)}
+.hint{margin-top:10px;color:rgba(230,255,241,0.7);font-size:13px}
+.error{color:#ffd2d2;margin-top:8px}

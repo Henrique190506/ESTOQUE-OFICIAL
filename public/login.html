@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login - Estoque</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="top-credit">Desenvolvido por Henrique Ferreira</div>
+  <div class="login-center">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="logo">E</div>
+        <h1>Gestão de Estoque</h1>
+      </div>
+      <p class="subtitle">Acesse sua conta para gerenciar o estoque</p>
+      <input id="email" placeholder="Email" type="email" autocomplete="username" />
+      <input id="senha" placeholder="Senha" type="password" autocomplete="current-password" />
+      <button id="btnLogin" class="btn">Entrar</button>
+      <div id="error" class="error"></div>
+      <div class="hint">Se for a primeira vez use: <strong>admin@empresa.com</strong> / <strong>admin123</strong></div>
+    </div>
+  </div>
+  <script>
+  const API_LOGIN = '/api/auth/login';
+  document.getElementById('btnLogin').addEventListener('click', async ()=>{
+    const email = document.getElementById('email').value.trim();
+    const senha = document.getElementById('senha').value.trim();
+    const err = document.getElementById('error'); err.textContent = '';
+    if(!email || !senha){ err.textContent = 'Preencha email e senha'; return; }
+    const res = await fetch(API_LOGIN, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ email, senha }) });
+    if(!res.ok){ const j = await res.json().catch(()=>({})); err.textContent = j.error || 'Erro no login'; return; }
+    const data = await res.json();
+    // save token and redirect to protected app
+    localStorage.setItem('token', data.token);
+    localStorage.setItem('user', JSON.stringify(data.user));
+    // redirect to protected app and include token in query (so server middleware can see it)
+    window.location.href = '/app/?token=' + data.token;
+  });
+  </script>
+</body>
+</html>
